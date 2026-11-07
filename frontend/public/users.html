@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пользователи · Fun Student</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+
+<main class="page">
+    <div class="page-head">
+        <div>
+            <h1>Пользователи</h1>
+            <p class="page-sub" id="count">Загрузка…</p>
+        </div>
+        <div class="toolbar">
+            <button class="btn" id="addBtn">+ Новый пользователь</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <table class="table">
+            <thead>
+            <tr><th class="col-id">ID</th><th>Email</th><th>Роли</th><th class="col-actions"></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+        <div class="table-empty" id="empty" hidden></div>
+    </div>
+</main>
+
+<!-- Создание и редактирование пользователя -->
+<dialog class="modal" id="userModal">
+    <form id="userForm" novalidate>
+        <div class="modal-head"><h2 id="userTitle">Новый пользователь</h2><button type="button" class="close-x" data-close>×</button></div>
+        <div class="modal-body">
+            <div class="alert" id="userError" hidden></div>
+            <div class="field"><label for="u_email">Email *</label><input class="input" id="u_email" name="email" type="email" required></div>
+            <div class="field" id="passField"><label for="u_pass">Пароль *</label><input class="input" id="u_pass" name="password" type="password" autocomplete="new-password"></div>
+            <div class="field">
+                <span class="field-label">Роли *</span>
+                <div class="checks">
+                    <label><input type="checkbox" name="roles" value="ADMIN"> Админ</label>
+                    <label><input type="checkbox" name="roles" value="TEACHER"> Преподаватель</label>
+                    <label><input type="checkbox" name="roles" value="SUPER_ADMIN"> Суперадмин</label>
+                </div>
+            </div>
+            <p class="hint" id="editHint" hidden>При редактировании API меняет только роли. Email и пароль остаются прежними.</p>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+            <button type="submit" class="btn">Сохранить</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/api.js"></script>
+<script src="js/users.js"></script>
+</body>
+</html>

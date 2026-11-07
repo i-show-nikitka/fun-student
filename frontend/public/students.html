@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Студенты · Fun Student</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+
+<main class="page">
+    <div class="page-head">
+        <div>
+            <h1>Студенты</h1>
+            <p class="page-sub" id="count">Загрузка…</p>
+        </div>
+        <div class="toolbar">
+            <input class="input search" id="search" type="search" placeholder="Поиск по имени или фамилии">
+            <button class="btn" id="addBtn" hidden>+ Добавить студента</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <table class="table">
+            <thead>
+            <tr><th class="col-id">ID</th><th>Имя</th><th>Фамилия</th><th class="col-actions"></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+        <div class="table-empty" id="empty" hidden></div>
+    </div>
+</main>
+
+<!-- Карточка студента: GET /student/{id} -->
+<dialog class="modal" id="viewModal">
+    <div class="modal-head"><h2>Студент</h2><button class="close-x" data-close>×</button></div>
+    <div class="modal-body"><dl class="info-list" id="viewBody"></dl></div>
+    <div class="modal-actions" id="viewActions"></div>
+</dialog>
+
+<!-- Новый студент: POST /student/save -->
+<dialog class="modal" id="createModal">
+    <form id="createForm" novalidate>
+        <div class="modal-head"><h2>Новый студент</h2><button type="button" class="close-x" data-close>×</button></div>
+        <div class="modal-body">
+            <div class="alert" id="createError" hidden></div>
+            <div class="row">
+                <div class="field"><label for="c_name">Имя *</label><input class="input" id="c_name" name="name" required></div>
+                <div class="field"><label for="c_surname">Фамилия *</label><input class="input" id="c_surname" name="surname" required></div>
+            </div>
+            <div class="field"><label for="c_phone">Телефон</label><input class="input" id="c_phone" name="phone" type="tel" placeholder="+7 900 000-00-00"></div>
+            <div class="field"><label for="c_email">Email</label><input class="input" id="c_email" name="email" type="email" placeholder="student@mail.ru"></div>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+            <button type="submit" class="btn">Сохранить</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Редактирование: PUT /student/{id}. Бэк меняет только телефон и email -->
+<dialog class="modal" id="editModal">
+    <form id="editForm" novalidate>
+        <div class="modal-head"><h2>Редактировать студента</h2><button type="button" class="close-x" data-close>×</button></div>
+        <div class="modal-body">
+            <div class="alert" id="editError" hidden></div>
+            <div class="row">
+                <div class="field"><label>Имя</label><input class="input" name="name" readonly></div>
+                <div class="field"><label>Фамилия</label><input class="input" name="surname" readonly></div>
+            </div>
+            <p class="hint" style="margin:-6px 0 14px">Имя и фамилию API менять не позволяет.</p>
+            <div class="field"><label for="e_phone">Телефон</label><input class="input" id="e_phone" name="phone" type="tel"></div>
+            <div class="field"><label for="e_email">Email</label><input class="input" id="e_email" name="email" type="email"></div>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+            <button type="submit" class="btn">Сохранить</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/api.js"></script>
+<script src="js/students.js"></script>
+</body>
+</html>
