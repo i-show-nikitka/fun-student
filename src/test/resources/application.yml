@@ -1,0 +1,13 @@
+# Настройки только для тестов: вместо PostgreSQL используется H2 в памяти,
+# поэтому для запуска тестов база данных не нужна.
+spring:
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:h2:mem:students_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
