@@ -7,9 +7,9 @@ spring:
   application:
     name: student
   jpa:
-    hibernate.ddl-auto: update
+    hibernate.ddl-auto: validate
   datasource:
-    url: jdbc:postgresql://localhost:5432/students_db
+    url: jdbc:postgresql://localhost:5432/students_migration_demo
     username: postgres
     password: postgres
     hikari:
