@@ -35,7 +35,9 @@ public class StudentController {
     @PostMapping("/save")
     @PreAuthorize("hasRole('ADMIN')")
     public StudentResponse createStudent(@RequestBody StudentRequest studentRequest) {
-        return studentService.save(studentRequest);
+        StudentResponse student = studentService.save(studentRequest);
+        log.info("Студент успешно сохранён, id={}", student.getId());
+        return student;
     }
 
     @PutMapping("/{id}")
