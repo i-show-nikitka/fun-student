@@ -41,6 +41,19 @@ fun-student/
 └── pom.xml
 ```
 
+## Запуск через Docker Compose
+
+Запустите Docker Desktop и выполните из корня проекта:
+
+```powershell
+docker compose up -d --build
+docker compose ps
+```
+
+Compose запускает PostgreSQL, бэкенд и фронтенд. Откройте [http://localhost:3000](http://localhost:3000) и войдите под одним из тестовых аккаунтов, указанных ниже.
+
+При первом запуске с пустым томом Flyway применяет миграцию `V1`. При следующих запусках база сохраняется в томе `postgres_data`. Журнал приложения можно посмотреть командой `docker compose logs backend`. Чтобы остановить сервисы с сохранением данных, выполните `docker compose down`.
+
 ## Запуск
 
 ### 1. База данных
