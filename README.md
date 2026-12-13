@@ -97,6 +97,14 @@ java DevServer.java
 
 ## API
 
+### Swagger UI
+
+После запуска бэкенда откройте [Swagger UI](http://localhost:8080/swagger-ui.html). Описание OpenAPI доступно по адресу [`/v3/api-docs`](http://localhost:8080/v3/api-docs).
+
+1. Выполните `GET /api/v1/student` без токена. Ожидается `403 Forbidden`.
+2. Выполните `POST /api/v1/auth/login` с данными тестового администратора и скопируйте значение поля `token` из ответа.
+3. Нажмите **Authorize**, вставьте токен без префикса `Bearer` и повторите `GET /api/v1/student`. Ожидается `200 OK` со списком студентов.
+
 Все запросы, кроме входа, требуют заголовок `Authorization: Bearer <токен>`.
 
 | Метод | Адрес | Доступ | Описание |
